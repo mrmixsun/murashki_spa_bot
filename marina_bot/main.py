@@ -25,7 +25,9 @@ logger = logging.getLogger(__name__)
 
 async def main() -> None:
     if not config.BOT_TOKEN:
-        logger.error("Задайте BOT_TOKEN в .env")
+        logger.error(
+            "Задайте переменную окружения BOT_TOKEN (в панели хостинга или в .env локально)"
+        )
         sys.exit(1)
 
     tz = ZoneInfo(config.TZ)
